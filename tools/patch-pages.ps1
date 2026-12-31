@@ -5,11 +5,28 @@ $root = Split-Path -Parent $PSScriptRoot
 $enc = [Text.UTF8Encoding]::new($false)
 
 $edits = @(
-  @{ f = 'index.html'; a = 'src="/assets/index-2e130bc1.js"'; b = 'src="assets/index-2e130bc1.js"' },
+  @{ f = 'index.html'; a = '<script type="module" src="assets/index-2e130bc1.js"></script>'; b = @'
+<script>
+// The entry is loaded from the site root, or from /igloo.inc/ on GitHub Pages.
+// Resolved at runtime so deep links (served through 404.html) still find it.
+(function () {
+  var root = location.pathname.indexOf("/igloo.inc") === 0 ? "/igloo.inc/" : "/";
+  var s = document.createElement("script");
+  s.type = "module";
+  s.src = root + "assets/index-2e130bc1.js";
+  document.head.appendChild(s);
+})();
+</script>
+'@ },
   @{ f = 'assets\index-2e130bc1.js'; a = 'url(/assets/fonts/'; b = 'url(assets/fonts/' },
   @{ f = 'assets\index-2e130bc1.js'; a = '})();export{'; b = '})({relativePath:location.pathname.startsWith("/igloo.inc")?"igloo.inc":""});export{' },
   @{ f = 'assets\App3D-d68cb154.js'; a = 'new Worker("/assets/'; b = 'new Worker(q.absolutePath+"/assets/' },
   @{ f = 'assets\App3D-d68cb154.js'; a = 'new a3({base:"",routes:'; b = 'new a3({base:location.pathname.startsWith("/igloo.inc")?"/igloo.inc":"",routes:' },
+  # The router's format() only strips a base it already sees; make it accept bare
+  # routes ("/", "/portfolio/x") and base-prefixed ones so a subpath base works.
+  @{ f = 'assets\App3D-d68cb154.js';
+     a = 'a=r.format=function(o){return o&&(o="/"+o.replace(/^\/|\/$/g,""),t.test(o)&&o.replace(t,"/"))}';
+     b = 'a=r.format=function(o){return o&&(o="/"+o.replace(/^\/|\/$/g,""),i!=="/"&&o===i?"/":i!=="/"&&o.indexOf(i)===0?o.slice(i.length)||"/":o)}' },
 
   # End section: only the GitHub link, no LinkedIn / X / Medium / igloo.inc handles.
   @{ f = 'assets\App3D-d68cb154.js';
