@@ -6,8 +6,8 @@ GLSL shaders, post-processing, Svelte UI — and its entry `index-2e130bc1.js`),
 plus every asset they load. Nothing in the scene is a redraw: the intro camera,
 igloo materialise/wind/ground-glow shaders, LUT/bloom/chromatic aberration,
 SDF data-texture text, the project cubes and detail scenes, audio, routing —
-all of it is the original code, byte-for-byte identical except the two font URLs
-patched to local files.
+all of it is the original code, with only the small patches listed under Fidelity notes
+(local fonts, `/igloo.inc` subpath base, GitHub links in the end section).
 
 The runtime, shaders and assets in `assets/` are Igloo Inc.'s work, reproduced
 unmodified for study and offline reference. This repo is not affiliated with
@@ -44,8 +44,9 @@ Opening `index.html` via `file://` will not work (module scripts need HTTP).
 
 | Path | What it is |
 |---|---|
-| `index.html` | Minimal shell: loads `/assets/index-2e130bc1.js`; the entry creates `#app`, injects the site CSS and ASCII loader, mounts `App3D` |
-| `assets/App3D-d68cb154.js` | Original runtime, verbatim (sha256 `e25f1c14…`) |
+| `index.html` | Minimal shell: loads `assets/index-2e130bc1.js` from the root or from `/igloo.inc/`; the entry creates `#app`, injects the site CSS and ASCII loader, mounts `App3D` |
+| `404.html` | Copy of `index.html` so GitHub Pages resolves deep links like `/igloo.inc/portfolio/overpass` (Pages answers 404, the router still opens the project) |
+| `assets/App3D-d68cb154.js` | Original runtime with the subpath/link patches from `tools/patch-pages.ps1` |
 | `assets/index-2e130bc1.js` | Original entry; only the two `IBMPlexMono-*` @font-face URLs point at `/assets/fonts/` instead of `https://www.igloo.inc/` |
 | `assets/` | Site assets in the site's own layout: Draco meshes, KTX2/EXR textures, volume textures, MSDF font JSON + data texture, OGG audio, workers, draco/basis decoders |
 | `assets/fonts/IBMPlexMono-{Medium,Regular}.woff2` | DOM fonts for the patched @font-face, from the vendored latin subsets |
