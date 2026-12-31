@@ -8,7 +8,7 @@ $edits = @(
   @{ f = 'index.html'; a = 'src="/assets/index-2e130bc1.js"'; b = 'src="assets/index-2e130bc1.js"' },
   @{ f = 'assets\index-2e130bc1.js'; a = 'url(/assets/fonts/'; b = 'url(assets/fonts/' },
   @{ f = 'assets\index-2e130bc1.js'; a = '})();export{'; b = '})({relativePath:location.pathname.startsWith("/igloo.inc")?"igloo.inc":""});export{' },
-  @{ f = 'assets\App3D-d68cb154.js'; a = 'new Worker("/assets/'; b = 'new Worker(`${q.absolutePath}/assets/' },
+  @{ f = 'assets\App3D-d68cb154.js'; a = 'new Worker("/assets/'; b = 'new Worker(q.absolutePath+"/assets/' },
   @{ f = 'assets\App3D-d68cb154.js'; a = 'new a3({base:"",routes:'; b = 'new a3({base:location.pathname.startsWith("/igloo.inc")?"/igloo.inc":"",routes:' },
 
   # End section: only the GitHub link, no LinkedIn / X / Medium / igloo.inc handles.
