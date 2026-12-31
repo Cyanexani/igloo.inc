@@ -13,6 +13,16 @@ The runtime, shaders and assets in `assets/` are Igloo Inc.'s work, reproduced
 unmodified for study and offline reference. This repo is not affiliated with
 igloo.inc.
 
+## Live
+
+https://cyanexani.github.io/igloo.inc/ — GitHub Pages, branch `main`, root.
+`tools/patch-pages.ps1` is what makes the subpath work: asset and worker URLs
+go through the runtime's own `relativePath`/`absolutePath` (set to `igloo.inc`
+when the page is under `/igloo.inc`), the history router gets `base: "/igloo.inc"`,
+and `404.html` (a copy of `index.html`) resolves deep links. The same files still
+work at the root locally. That script also replaces the end-section social links
+(LinkedIn / X / Medium / igloo.inc handles) with a single GitHub link to this repo.
+
 ## Run
 
 The original resolves its paths from the site root (`/assets/...`, worker URLs),
@@ -50,7 +60,8 @@ Opening `index.html` via `file://` will not work (module scripts need HTTP).
 
 - Original GLSL, post-processing, SDF text, sound toggle, scroll timeline, cube
   gallery, project detail scenes and history routing are the real code.
-- Patched: font-face URLs (offline), and nothing else. External links inside the
-  project panels (X, LinkedIn, website…) are the original links and go to the web.
+- Patched: font-face URLs (offline); asset/worker/router base for the `/igloo.inc`
+  subpath; and the end-section links (IG/X/LinkedIn/Medium) replaced by a single
+  GitHub link. External links inside the project panels are the original ones.
 - The original HTML document head (title/meta/favicon) was not part of the REA
   capture, so `index.html` is a minimal shell with the same background colour.
